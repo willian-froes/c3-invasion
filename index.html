@@ -47,46 +47,7 @@
       <a-sky color="#87CEEB"></a-sky>
     </a-scene>
 
-    <script>
-      let pressed = false;
-
-      function checkVR() {
-        const gamepad = navigator.getGamepads()[0];
-        const button = gamepad?.buttons[8]?.pressed;
-
-        if (button && !pressed) {
-          const scene = document.querySelector('a-scene');
-
-          scene.is('vr-mode') ? scene.exitVR() : scene.enterVR();
-        }
-
-        pressed = !!button;
-        requestAnimationFrame(checkVR);
-      }
-
-      checkVR();
-    </script>
-    <script>
-      const player = document.querySelector('#player');
-      const speed = 0.3;
-
-      function checkRun() {
-        const gamepad = [...navigator.getGamepads()].find(
-          (pad) => pad?.connected,
-        );
-
-        const running = gamepad?.buttons[6]?.pressed;
-
-        player.setAttribute(
-          'movement-controls',
-          'speed',
-          running ? speed * 2 : speed,
-        );
-
-        requestAnimationFrame(checkRun);
-      }
-
-      checkRun();
-    </script>
+    <script src="./js/ViewModeController.js"></script>
+    <script src="./js/PlayerController.js"></script>
   </body>
 </html>
