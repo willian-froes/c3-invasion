@@ -6,6 +6,7 @@
     <title>Ambientes Mistos | C3 Invasion</title>
     <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/aframe-extras@7.5.0/dist/aframe-extras.min.js"></script>
+    <script src="./js/EnemySpawner.js"></script>
   </head>
   <body>
     <a-scene background="color: #FAFAFA">
@@ -17,6 +18,18 @@
         <a-asset-item
           id="c3_external_area_navmesh"
           src="./assets/c3_external_area_navmesh.glb"
+        ></a-asset-item>
+        <a-asset-item
+          id="alien-red"
+          src="./assets/alien-red.glb"
+        ></a-asset-item>
+        <a-asset-item
+          id="alien-green"
+          src="./assets/alien-green.glb"
+        ></a-asset-item>
+        <a-asset-item
+          id="alien-blue"
+          src="./assets/alien-blue.glb"
         ></a-asset-item>
       </a-assets>
 
@@ -43,6 +56,8 @@
       >
         <a-entity camera look-controls position="0 1.6 0"></a-entity>
       </a-entity>
+
+      <a-entity id="enemy-spawner" position="20 11 15" enemy-spawner></a-entity>
 
       <a-sky color="#87CEEB"></a-sky>
     </a-scene>
