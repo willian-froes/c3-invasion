@@ -11,6 +11,7 @@
   <body>
     <a-scene background="color: #FAFAFA">
       <a-assets>
+        <img id="damage-vignette" src="./assets/damage-vignette.svg" />
         <a-asset-item
           id="c3_external_area"
           src="./assets/c3_external_area.glb"
@@ -54,7 +55,24 @@
         position="27.2 0.2 53.9"
         movement-controls="speed: 0.3; controls: gamepad, keyboard; constrainToNavMesh: true"
       >
-        <a-entity camera look-controls position="0 1.6 0"></a-entity>
+        <a-entity camera look-controls position="0 1.6 0">
+          <a-plane
+            id="damage-screen"
+            position="0 0 -0.4"
+            width="1.8"
+            height="1.8"
+            material="shader: flat; src: #damage-vignette; opacity: 0; transparent: true; depthTest: false; depthWrite: false"
+            animation="property: material.opacity; from: 1; to: 0; dur: 350; easing: easeOutQuad; startEvents: hit"
+          ></a-plane>
+          <a-plane
+            id="death-screen"
+            position="0 0 -0.25"
+            width="4"
+            height="4"
+            material="shader: flat; color: #c40000; transparent: true; depthTest: false; depthWrite: false"
+            visible="false"
+          ></a-plane>
+        </a-entity>
       </a-entity>
 
       <a-entity id="enemy-spawner" position="20 11 15" enemy-spawner></a-entity>

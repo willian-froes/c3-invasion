@@ -19,6 +19,8 @@ AFRAME.registerComponent('enemy-spawner', {
 
       if (distance <= 0.8 + step) {
         enemy.remove()
+        document.querySelector('#player').emit('damage')
+        if (!this.el.sceneEl.isPlaying) return
       } else {
         position.lerp(this.target, step / distance)
         enemy.object3D.lookAt(this.worldTarget)
